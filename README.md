@@ -22,7 +22,7 @@ Open [http://localhost:3000](http://localhost:3000).
 This repo includes [`render.yaml`](./render.yaml) and binds to `0.0.0.0:$PORT`.
 
 In Render (**New Web Service**):
-- **Build Command**: `npm install && npm run build`
+- **Build Command**: `npm install --include=dev && npm run build`
 - **Start Command**: `npm start`
 - **Health Check Path**: `/api/health`
 
