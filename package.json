@@ -5,27 +5,27 @@
   "description": "Morning operations triage dashboard for 30-day multi-service usage telemetry",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch server/index.ts",
+    "dev": "tsx watch server/index.ts --dev",
     "start": "tsx server/index.ts",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@vitejs/plugin-react": "^4.5.0",
     "express": "^5.1.0",
     "lucide-react": "^0.511.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "tsx": "^4.19.4",
-    "vite": "^6.3.5",
-    "@vitejs/plugin-react": "^4.5.0"
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
   },
   "devDependencies": {
     "@types/express": "^5.0.2",
     "@types/node": "^22.15.3",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
-    "typescript": "^5.8.3",
     "vitest": "^3.1.3"
   }
 }
