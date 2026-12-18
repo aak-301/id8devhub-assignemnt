@@ -38,7 +38,7 @@ In Render (**New Web Service**):
   2. **Latency Health** (request-weighted p95 + peak p95 service)
   3. **Spend & Unit Cost** (total spend, daily burn rate, `$ / 1k requests`)
   4. **Request Volume**
-- **Filters & Search**: Service filter pills & clickable scorecard rows, date presets (`Full 30d`, `Last 14d`, `Last 7d`, `Oct 21–30 Shift`), custom date inputs, and live search across service, region, and health status.
+- **Filters & Search**: Left-rail service navigator & clickable sortable scorecard rows, date presets (`30d`, `14d`, `7d`, `Oct 21–30`), custom date inputs, `/` keyboard-focused live search across service/region/status, and a Dark/Light theme toggle.
 - **Automated Insights**:
   - Compares recent 7 days vs earlier baseline per service and automatically flags **`search`** as degrading (error rate rose from ~0.69% baseline to 2.67% last 7d / 3.59% peak; p95 latency climbed from 270 ms baseline to 1,389 ms peak starting Oct 21).
   - Flags **`reports`** as a unit-cost outlier (`~$4.50 / 1k req`, ~18× `web-gateway`).
@@ -47,10 +47,10 @@ In Render (**New Web Service**):
 
 1. **Exact duplicate row (`2026-10-12`, `payments-api`)**: Identical metrics appeared twice (241 raw rows → 240 clean rows). Deduplicated so Oct 12 isn't double-counted.
 2. **Mislabelled & case-variant row (`2026-10-19`, `"Payments-API"`)**: `payments-api` already had its canonical Oct 19 record (`95,398` req, `183 ms` p95, `$96.98`), while `web-gateway` was missing Oct 19. The `"Payments-API"` row (`588,035` req, `46 ms` p95, `$147.03`, `$0.25/1k req`) matches `web-gateway`'s historical telemetry profile, so the cleaner reattributes it to `web-gateway` instead of discarding it or corrupting `payments-api`.
-3. **Negative cost (`2026-10-09`, `search`, `cost_usd: -130.28`)**: Matches `search`'s `~$0.48/1k req` rate (`273,809` requests), indicating a sign-inversion error. Normalized to `$130.28` and recorded in the audit panel.
+3. **Negative cost (`2026-10-09`, `search`, `cost_usd: -130.28`)**: Matches `search`'s `~$0.48/1k req` rate (`273,809` requests), indicating a sign-inversion error. Normalized to `$130.28` and recorded in the audit drawer.
 4. **Missing latency (`p95_ms: null` on `2026-10-05` `media-resize` and `2026-10-15` `auth-api`)**: Preserved as `null` (`N/A` in UI and explicit gaps in charts) and excluded from p95 averages so latency isn't artificially dragged down by zero-filling.
 
-All fixes are surfaced transparently in the **Data Quality & Rough-Edge Audit** panel and verified in `tests/cleaner.test.ts` and `tests/api.test.ts`.
+All fixes are surfaced transparently in the slide-over **Data Quality & Rough-Edge Audit** drawer and verified in `tests/cleaner.test.ts` and `tests/api.test.ts`.
 
 ## One Thing I'd Change With More Time
 
